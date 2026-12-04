@@ -1,0 +1,26 @@
+[project]
+name = "schur6"
+version = "0.1.0"
+description = "Search for a 6-colouring of [1, 539] with no monochromatic x + y = z (S(6) >= 539)"
+requires-python = ">=3.13"
+dependencies = ["python-sat>=1.8.dev0", "requests>=2.32"]
+
+[project.scripts]
+schur = "schur6.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
