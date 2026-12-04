@@ -8,7 +8,7 @@ apt-get install -y -qq build-essential git tmux rsync curl ca-certificates >/dev
 if ! command -v kissat >/dev/null; then
   apt-get install -y -qq kissat >/dev/null 2>&1 || {
     git clone -q --depth 1 --branch rel-4.0.4 https://github.com/arminbiere/kissat /opt/kissat
-    (cd /opt/kissat && ./configure -q && make -s -j"$(nproc)") && ln -sf /opt/kissat/build/kissat /usr/local/bin/kissat
+    (cd /opt/kissat && ./configure && make -j"$(nproc)") && ln -sf /opt/kissat/build/kissat /usr/local/bin/kissat
   }
 fi
 command -v cadical >/dev/null || apt-get install -y -qq cadical >/dev/null 2>&1 || true
