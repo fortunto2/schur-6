@@ -65,3 +65,18 @@ Newest entry at the bottom.
   workspace month total went $38.39 -> $38.88 over the last hour.
 - Lesson: a 2 h single-core job on Modal can be preempted several times. For a long job,
   checkpoint (cubes with a resumable log) or use a box that is not preemptible.
+
+## 2026-12-04: Stage 3 measurement on Vast: palindromic cubes do not finish in 1 h
+- **Box:** Vast 64125007, AMD EPYC 7C13, 128 threads, $0.61/h, 1.03 h, ~$0.63. On-box
+  `make integration` PASS (tests + known answer), kissat 4.0.4.
+- **Cubes:** cells 3..8 with c(1)=0, c(2)=1 and colours 2..5 in first-use order (new filter,
+  tested: covers S(3)=13, refutes 14). Both families split into 1074 cubes after 2161
+  were refuted by propagation (palindromic mod 539 n=538 and mod 541 n=540, same counts).
+- **Run:** a random sample of 128 cubes per family (seed 1), 1 h cap, 64 at a time per family.
+  First wave: **64/64 TIMEOUT in both families**. Stopped after the first wave (the second
+  could only repeat it), results pulled to runs/box-s3-20261204/, box destroyed.
+- **What it means:** a complete search costs more than 1074 thread-hours per family, i.e.
+  more than ~$5 per family at this price. That is a lower bound only: nothing finished, so the
+  real time per cube is unknown (it could be 2 h or 200 h).
+- **Next, if resumed:** one 8 h wave of 128 cubes (~$5) to learn whether cubes end at all;
+  or split deeper (cells 3..10) and look at the hardness of the hardest cubes first.

@@ -1,0 +1,1 @@
+1074 cubes, 2161 refuted by propagation -> runs/pal540.cubes.json

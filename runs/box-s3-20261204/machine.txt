@@ -1,0 +1,7 @@
+nproc 128
+CPU(s):                                  128
+Model name:                              AMD EPYC 7C13 64-Core Processor
+CPU(s) scaling MHz:                      44%
+               total        used        free      shared  buff/cache   available
+Mem:             503           9         462           0          33         494
+4.0.4
