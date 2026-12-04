@@ -39,3 +39,20 @@ Newest entry at the bottom.
   kissat 4.0.4 built in the image.
 - **Run:** `modal run --detach scripts/modal_stage2.py::main --cap 6`, receipts to
   runs/modal-<date>/, log runs/modal-stage2.log. Results: next entry.
+
+## 2026-12-04: Stage 2 results (31 of 33; two n=540 seeds still running)
+- **Known-answer:** Chen frame 537 (mod 538, Q=151, d=38) SAT-VERIFIED for both seeds, 210 s and 231 s.
+- **Frame without reflection, n=539 mod 540, Q 149..154 x d 37..39:** all 18 UNSAT
+  (kissat, uncertified), 14 min to 59 min each. In this frame family 539 does not exist.
+- **McKenna prefix L=450..250 extended to 539:** UNSAT in about 0.1 s for every L. Control: the
+  same prefix L=450 with n=538 is SAT-VERIFIED in 0.08 s (pysat), so the encoding is not at fault.
+- **Palindromic mod 539 (n=538):** 4 of 4 seeds TIMEOUT at 2 h. Symmetric 538 is neither
+  found nor ruled out.
+- **Palindromic mod 541 (n=540):** seeds 3 and 4 TIMEOUT at 2 h; seeds 1 and 2 were preempted
+  by Modal, restarted, and are still running.
+- **Cost:** 19.2 core-h in receipts, about $1.2, plus preempted reruns and the last two jobs
+  (<= $0.5). Month metered cost went $18.92 -> $38.39, but most of that is another agent's
+  `c45-pair` app on the same workspace. Billed over the $30 credit so far: $8.39 (whole workspace).
+- **Conclusion:** the cheap structured families are closed for 539 (frame) or too hard at 2 h on
+  one core (palindromic). Next, if we continue: cube-and-conquer on the palindromic families
+  across many cores, and DRAT certificates for the frame UNSATs before any of them is cited.
