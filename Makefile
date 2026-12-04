@@ -22,7 +22,6 @@ known: fetch      ## known-answer: every published 537/538 word passes our verif
 integration: test known   ## must be green before any run
 	@echo "integration: PASS"
 
-# Stage 2, first measurement (NOT started yet; over 10 min -> run under discovery-lab
-# scripts/power-gate.sh on the Mac, or on a rented box, docs/compute.md).
+# Stage 2, first measurement. NOT on the Mac: rented box only (docs/compute.md).
 probe538:         ## is there a palindromic, mod-539 colouring of 1..538? (McKenna's is not)
 	uv run schur solve --n 538 --mod 539 --pal --backend kissat --timeout 3600

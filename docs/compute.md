@@ -2,8 +2,10 @@
 
 SAT is CPU-bound and single-threaded per cube: cores matter, GPUs do not.
 
-## Mac (M5, shared)
-Stage 2 probes. Anything over ~10 min goes under discovery-lab `scripts/power-gate.sh`.
+## Mac (M5, shared): no search here
+2026-12-04 the user said the Mac is already overloaded (load ~270 from other agents).
+On the Mac only tests and `make known`. Every solver run, stage 2 probes included, goes to a
+rented box.
 
 ## Rented box (stage 3)
 - Shape: 64-192 x86 or ARM cores, 1-2 GB RAM per process, Linux. No GPU.
