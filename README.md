@@ -53,6 +53,6 @@ uvx --from modal modal run scripts/modal_stage2.py::main --cap 6   # the whole r
 ```
 
 Published records are fetched at pinned commits and checked by sha256 (`schur fetch`); they are
-data, never executed. Write-up: https://rustman.org (Schur S(6) page).
+data, never executed. Write-up: https://rustman.org/wiki/schur-number-6-search/
 
 License: MIT.
