@@ -1,6 +1,7 @@
 # Plan
 
-Status 2026-12-04: harness built, known-answer green, **no search started** (user's call).
+Status 2026-12-04: stages 1-2 done (results in JOURNAL.md and README.md). **Paused**: stage 3
+needs tens of cores for the palindromic families.
 
 Our edge over the failed 24.5 h evolve campaign: they searched *incompletely* (heuristic
 programs, partial residue-class sweeps). We can search *completely* inside chosen families with

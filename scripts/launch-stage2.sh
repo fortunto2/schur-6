@@ -3,7 +3,8 @@
 #   bash scripts/launch-stage2.sh            (needs the user's go and Vast credit >= CAP)
 # Caps: <= $0.60/h, dead-man stop after 4 h, so the worst case is about $2.40 + disk.
 set -euo pipefail
-VB=${VASTBOX:-$HOME/.claude/plugins/cache/solo/solo/1.104.0/skills/rent-compute/scripts/vastbox.py}
+# vastbox.py: the rent-compute skill of github.com/fortunto2/solo-factory
+VB=${VASTBOX:?set VASTBOX to the path of vastbox.py}
 LABEL=schur6-s2; MAX_DPH=0.60; MAX_HOURS=4; CAP=5; JOB_SECONDS=7200
 cd "$(dirname "$0")/.."
 

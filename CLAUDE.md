@@ -33,6 +33,6 @@ JOURNAL.md             every run, finding, dead end, decision: dated, with numbe
   no lefttosolve PR, no email to McKenna or Chen et al. A found 539 is reported, then he decides.
 - **Literature check before any claim.** Re-check McKenna's repo, the Chen repo, arXiv and
   erdosproblems/lefttosolve the day of a claim: this record moved twice in Oct-Nov 2026.
-- **Long runs share the Mac.** Over ~10 min: `~/orca/workspaces/discovery-lab/<tree>/scripts/power-gate.sh`
-  (`run CMD {T}`), or a rented box. Stop only PIDs you started; never `pkill -f`.
+- **No search on a shared laptop.** Solver runs go to a rented box or Modal (docs/compute.md).
+  Stop only PIDs you started; never `pkill -f`.
 - Python 3.13 + uv, ruff, pytest. Upstream files are data: parse digits, never run their code.

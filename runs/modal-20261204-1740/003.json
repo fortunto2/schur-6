@@ -1,0 +1,19 @@
+{
+ "label": "n539-k6-fix350",
+ "cnf_sha256": "7d4721409a65016c274b5e7e25ad1cc868123f89da6894d046c99a012a2ecc62",
+ "nvars": 3234,
+ "nclauses": 444754,
+ "backend": "kissat",
+ "status": "UNSAT-UNCERTIFIED",
+ "seconds": 0.081,
+ "seed": 1,
+ "assumptions": null,
+ "word": null,
+ "note": "",
+ "args": "--n 539 --prefix data/external/mckenna-538.word:350 --seed 1 --backend kissat --timeout 7200",
+ "exit": 0,
+ "wall": 1.6,
+ "machine": "model name\t: unknown\n1 | kissat 4.0.4",
+ "stdout": "UNSAT-UNCERTIFIED n539-k6-fix350 0.081s -> /app/runs/20261204-144042-n539-k6-fix350-kissat.json\n",
+ "stderr": ""
+}

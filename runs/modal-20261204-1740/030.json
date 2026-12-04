@@ -1,0 +1,19 @@
+{
+ "label": "n538-k6-mod539-pal",
+ "cnf_sha256": "cea6947a030817555442237384359508c63cfe7742c5f6e0d00bc1fe11a6a55b",
+ "nvars": 1614,
+ "nclauses": 149566,
+ "backend": "kissat",
+ "status": "TIMEOUT",
+ "seconds": 7200.0,
+ "seed": 4,
+ "assumptions": null,
+ "word": null,
+ "note": "",
+ "args": "--n 538 --mod 539 --pal --seed 4 --backend kissat --timeout 7200",
+ "exit": 0,
+ "wall": 7200.8,
+ "machine": "model name\t: unknown\n1 | kissat 4.0.4",
+ "stdout": "TIMEOUT n538-k6-mod539-pal 7200.0s -> /app/runs/20261204-165355-n538-k6-mod539-pal-kissat.json\n",
+ "stderr": ""
+}

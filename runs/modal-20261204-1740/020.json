@@ -1,0 +1,19 @@
+{
+ "label": "n539-k6-mod540-frameQ154d37",
+ "cnf_sha256": "b0390fabe8de3499da2ad4d7b3f7e19c56cb2e02035551393842ad8f3db123ec",
+ "nvars": 3234,
+ "nclauses": 879107,
+ "backend": "kissat",
+ "status": "UNSAT-UNCERTIFIED",
+ "seconds": 2441.25,
+ "seed": 1,
+ "assumptions": null,
+ "word": null,
+ "note": "",
+ "args": "--n 539 --mod 540 --frame 154,37 --seed 1 --backend kissat --timeout 7200",
+ "exit": 0,
+ "wall": 2444.3,
+ "machine": "model name\t: unknown\n1 | kissat 4.0.4",
+ "stdout": "UNSAT-UNCERTIFIED n539-k6-mod540-frameQ154d37 2441.25s -> /app/runs/20261204-152123-n539-k6-mod540-frameQ154d37-kissat.json\n",
+ "stderr": ""
+}

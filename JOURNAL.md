@@ -29,7 +29,7 @@ Newest entry at the bottom.
 - **Launcher:** `bash scripts/launch-stage2.sh`: refuses below $5 Vast credit, runs
   `make integration`, rents <= $0.60/h with a 4 h dead-man stop, bootstraps, starts the jobs,
   and a watcher pulls runs/ and destroys the box at the end.
-- **Blocked:** Vast credit $1.82 (shared with another agent's running box n25), below the cap.
+- **Blocked:** Vast credit $1.82 (shared with another project's running box), below the cap.
 
 ## 2026-12-04: Stage 2 launched on Modal
 - **Why Modal:** the user prefers paying there. One function call per job, 1 physical core +
@@ -51,8 +51,8 @@ Newest entry at the bottom.
 - **Palindromic mod 541 (n=540):** seeds 3 and 4 TIMEOUT at 2 h; seeds 1 and 2 were preempted
   by Modal, restarted, and are still running.
 - **Cost:** 19.2 core-h in receipts, about $1.2, plus preempted reruns and the last two jobs
-  (<= $0.5). Month metered cost went $18.92 -> $38.39, but most of that is another agent's
-  `c45-pair` app on the same workspace. Billed over the $30 credit so far: $8.39 (whole workspace).
+  (<= $0.5). Month metered cost went $18.92 -> $38.39, but most of that is another project's
+  app on the same workspace. Billed over the $30 credit so far: $8.39 (whole workspace).
 - **Conclusion:** the cheap structured families are closed for 539 (frame) or too hard at 2 h on
   one core (palindromic). Next, if we continue: cube-and-conquer on the palindromic families
   across many cores, and DRAT certificates for the frame UNSATs before any of them is cited.
