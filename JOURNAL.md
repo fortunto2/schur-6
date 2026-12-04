@@ -30,3 +30,12 @@ Newest entry at the bottom.
   `make integration`, rents <= $0.60/h with a 4 h dead-man stop, bootstraps, starts the jobs,
   and a watcher pulls runs/ and destroys the box at the end.
 - **Blocked:** Vast credit $1.82 (shared with another agent's running box n25), below the cap.
+
+## 2026-12-04: Stage 2 launched on Modal
+- **Why Modal:** the user prefers paying there. One function call per job, 1 physical core +
+  2 GiB, $0.0473/core-h + $0.008/GiB-h; 33 jobs x <= 2 h, worst case about $4.3, cap $6.
+  Month-to-date before launch: $18.92 of the $30 included.
+- **Remote known-answer (`modal_stage2.py::check`):** 14 tests pass, `schur known` PASS,
+  kissat 4.0.4 built in the image.
+- **Run:** `modal run --detach scripts/modal_stage2.py::main --cap 6`, receipts to
+  runs/modal-<date>/, log runs/modal-stage2.log. Results: next entry.
