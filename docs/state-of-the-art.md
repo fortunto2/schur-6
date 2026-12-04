@@ -46,3 +46,10 @@ cluster). Their scoped negatives (not proofs):
 
 S(6) >= 539 gives R_6(3) >= 541 (R_k(3) >= S(k) + 2) and, through the published templates,
 larger S(8), S(11), S(13). A Lean certificate in McKenna's style makes it machine-checked.
+
+## Lemma used in planning (checked by test, trivial)
+
+A palindromic colouring sum-free mod N is impossible when 3 | N: for x = N/3, 2x = N - x has
+the colour of x, and x + x = 2x is monochromatic. So **no symmetric 539 exists** (it would
+need N = 540). The symmetric family jumps from 538 (N = 539, open: `probe538`) to 540
+(N = 541). A 539 is either asymmetric or a symmetric 540.

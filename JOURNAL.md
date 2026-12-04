@@ -15,3 +15,18 @@ Newest entry at the bottom.
 - **Finding:** McKenna's 538 words are not palindromic and not sum-free mod 539 (6 and 7 broken
   modular triples). The record left the symmetric family.
 - **Next:** stage 2 of docs/plan.md, waiting for the user's go. First command: `make probe538`.
+
+## 2026-12-04: Stage 2 packaged for a rented box (not launched)
+- **Trigger:** orchestrator relayed "compute remotely, full speed". Per rent-compute, spending
+  needs the user's own go with a cap, so everything is prepared down to one command.
+- **Planning lemma:** palindromic mod N is empty when 3 | N, so a symmetric 539 is impossible
+  (N = 540); symmetric candidates are 538 at N = 539 and 540 at N = 541.
+- **Job list (33 kissat runs, 2 h cap each):** (a) Chen frame 537 known-answer x2 seeds;
+  (b) palindromic mod 539, n=538, 4 seeds; (c) palindromic mod 541, n=540, 4 seeds;
+  (d) frame without reflection mod 540, n=539, Q 149..154 x d 37..39; (e) McKenna prefix
+  L = 450..250 extended to 539. CNF sizes: 1614-3234 vars, 150k-879k clauses (built locally,
+  no solving).
+- **Launcher:** `bash scripts/launch-stage2.sh`: refuses below $5 Vast credit, runs
+  `make integration`, rents <= $0.60/h with a 4 h dead-man stop, bootstraps, starts the jobs,
+  and a watcher pulls runs/ and destroys the box at the end.
+- **Blocked:** Vast credit $1.82 (shared with another agent's running box n25), below the cap.
