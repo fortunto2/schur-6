@@ -56,3 +56,12 @@ Newest entry at the bottom.
 - **Conclusion:** the cheap structured families are closed for 539 (frame) or too hard at 2 h on
   one core (palindromic). Next, if we continue: cube-and-conquer on the palindromic families
   across many cores, and DRAT certificates for the frame UNSATs before any of them is cited.
+
+## 2026-12-04: Stage 2 closed
+- The last two jobs (palindromic mod 541, n=540, seeds 1 and 2) were preempted over and over
+  and restarted from zero each time. By 21:54 neither had a result. The local `modal run`
+  client had died earlier, so no receipts for them would have reached runs/. Stopped the app
+  (`modal app stop`). Final tally: 31 of 33 jobs with a result, as in the previous entry. The
+  workspace month total went $38.39 -> $38.88 over the last hour.
+- Lesson: a 2 h single-core job on Modal can be preempted several times. For a long job,
+  checkpoint (cubes with a resumable log) or use a box that is not preemptible.
