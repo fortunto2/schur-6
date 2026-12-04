@@ -156,6 +156,13 @@ def cmd_cube(a: argparse.Namespace) -> int:
     if data["label"] != cnf.spec.label():
         print(f"cube file is for {data['label']}, not {cnf.spec.label()}", file=sys.stderr)
         return 2
+    only = None
+    if a.sample:
+        import random
+
+        n = len(data["cubes"])
+        only = sorted(random.Random(a.sample_seed).sample(range(n), min(a.sample, n)))
+        print(f"sample {len(only)} of {n} cubes (seed {a.sample_seed})")
     tally = cube.run(
         cnf,
         data["cubes"],
@@ -164,6 +171,7 @@ def cmd_cube(a: argparse.Namespace) -> int:
         binary=a.backend,
         timeout=a.timeout,
         seed=a.seed,
+        only=only,
     )
     print(tally)
     return 0
@@ -200,6 +208,8 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--backend", default="kissat", choices=["kissat", "cadical"])
     c.add_argument("--timeout", type=float, default=3600)
     c.add_argument("--seed", type=int, default=1)
+    c.add_argument("--sample", type=int, help="run only this many cubes, chosen at random")
+    c.add_argument("--sample-seed", type=int, default=0)
     d = sub.add_parser("distance")
     d.add_argument("a")
     d.add_argument("b")

@@ -118,3 +118,36 @@ def test_plain_encoding_admits_mckenna_538():
     fixed = {x: c for x, c in enumerate(canonical(w), start=1)}
     r = solve_pysat(build(Spec(n=538, fixed=fixed, break_symmetry=False)))
     assert r.status == "SAT-VERIFIED"
+
+
+def test_cube_colour_symmetry_filter():
+    from itertools import product
+
+    from schur6.cube import first_use_ordered
+
+    assert first_use_ordered((0, 1, 2, 2, 3), 2)
+    assert not first_use_ordered((3,), 2)
+    assert not first_use_ordered((2, 4), 2)
+    # one representative per renaming of colours 2..5 over 3 cells
+    reps = [c for c in product(range(6), repeat=3) if first_use_ordered(c, 2)]
+    canon = set()
+    for c in product(range(6), repeat=3):
+        m: dict[int, int] = {0: 0, 1: 1}
+        canon.add(tuple(m.setdefault(x, len(m)) for x in c))
+    assert sorted(reps) == sorted(canon)
+
+
+def test_cube_cover_finds_known_solution_small():
+    """Cubes with the symmetry filter still cover a solution: S(3) = 13 is SAT in some cube."""
+    from pysat.solvers import Solver
+
+    from schur6.cube import generate
+
+    cnf = build(Spec(n=13, k=3))
+    cubes, _ = generate(cnf, [3, 4, 5])
+    with Solver(name="cadical195", bootstrap_with=cnf.clauses) as s:
+        assert any(s.solve(assumptions=c) for c in cubes)
+    cnf14 = build(Spec(n=14, k=3))
+    cubes14, _ = generate(cnf14, [3, 4, 5])
+    with Solver(name="cadical195", bootstrap_with=cnf14.clauses) as s:
+        assert not any(s.solve(assumptions=c) for c in cubes14)
