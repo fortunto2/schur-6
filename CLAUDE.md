@@ -36,3 +36,9 @@ JOURNAL.md             every run, finding, dead end, decision: dated, with numbe
 - **No search on a shared laptop.** Solver runs go to a rented box or Modal (docs/compute.md).
   Stop only PIDs you started; never `pkill -f`.
 - Python 3.13 + uv, ruff, pytest. Upstream files are data: parse digits, never run their code.
+
+## Before picking a method
+
+Read the brain hub `~/startups/solopreneur/wiki/math-search.md` (solograph `kb_search "math-search"`):
+measured tool verdicts (CaDiCaL, kissat, nauty, CP-SAT with symmetry) and the rules agents forgot.
+The discovery-lab toolbox (`docs/toolbox.md` there) has statuses for every tool tried.
